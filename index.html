@@ -1,1645 +1,1592 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TY Music Empire - Premium Music Education</title>
-   <!-- <meta http-equiv="Content-Security-Policy" content="
-    default-src 'self'; 
-    script-src 'self' https://www.gstatic.com https://formsubmit.co 'unsafe-inline'; 
-    style-src 'self' 'unsafe-inline'; 
-    img-src 'self' data: https:; 
-    connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://www.googleapis.com https://formsubmit.co; 
-    font-src 'self'; 
-    frame-ancestors 'none'; 
-    base-uri 'self'; 
-    form-action 'self' https://formsubmit.co;
-">-->
-<meta name="description" content="TY Music Empire - Premium music education in Lagos, Nigeria. Expert keyboard training for children, teens, and adults. Founded 2015.">
-<meta name="keywords" content="music lessons Lagos, keyboard training Nigeria, piano lessons, music education, TY Music Empire">
-<meta name="author" content="TY Music Empire">
-<meta name="robots" content="index, follow">
-
-<!-- Trust & Verification Meta Tags -->
-<meta property="og:title" content="TY Music Empire - Premium Music Education">
-<meta property="og:description" content="Expert keyboard training and music education in Lagos, Nigeria since 2015.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://tymusicempire.com.ng">
-<meta property="og:image" content="https://tymusicempire.com.ng/images/logo.png">
-
-<!-- Business Schema Markup for Trust -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "MusicSchool",
-  "name": "TY Music Empire",
-  "description": "Premium music education and keyboard training",
-  "url": "https://tymusicempire.com.ng",
-  "logo": "https://tymusicempire.com.ng/images/logo.png",
-  "telephone": "+234-800-123-4567",
-  "email": "hello@tymusicempire.com",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Lagos",
-    "addressCountry": "NG"
-  },
-  "founder": {
-    "@type": "Person",
-    "name": "Titilayo Oladimeji"
-  },
-  "foundingDate": "2015"
-}
-</script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --navy-blue: #0a1628;
-            --deep-blue: #1e3a5f;
-            --gold: #c7a32b;
-            --light-gold: #f4e5a0;
-            --white: #ffffff;
-            --dark-bg: #0d1117;
-            --dark-card: #161b22;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        body.light-mode {
-            background-color: var(--white);
-            color: #333;
-        }
-
-        body.dark-mode {
-            background-color: var(--dark-bg);
-            color: var(--white);
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            width: 100%;
-            z-index: 1000;
-            transition: all 0.3s;
-            padding: 1rem 0;
-        }
-
-        nav.scrolled {
-            background: rgba(10, 22, 40, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(212, 175, 55, 0.1);
-        }
-
-        body.dark-mode nav.scrolled {
-            background: rgba(13, 17, 23, 0.95);
-        }
-
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            font-size: 1.5rem;
-            font-weight: bold;
-            background: linear-gradient(135deg, var(--gold), var(--light-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .logo>img{
-            width:40px;
-            height:40px;
-            z-index: 1001;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--white);
-            text-decoration: none;
-            transition: color 0.3s;
-            font-weight: 500;
-        }
-
-        .nav-links a:hover {
-            color: var(--gold);
-        }
-
-        .theme-toggle {
-            background: none;
-            border: 2px solid var(--gold);
-            color: var(--gold);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s;
-        }
-
-        .theme-toggle:hover {
-            background: var(--gold);
-            color: var(--navy-blue);
-            transform: rotate(180deg);
-        }
-
-        .cta-button {
-            background: var(--gold);
-            color: var(--navy-blue);
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: all 0.3s;
-            border: 2px solid var(--gold);
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
-        }
-
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
-            color: var(--navy-blue)!important;
-        }
-
-        .mobile-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--white);
-            font-size: 1.8rem;
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            width: 100vw;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            background:url('/images/bg.jpg') no-repeat center center/cover;
-            background-size: cover;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: 
-                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
-        }
-
-        .texture-overlay {
-            position: absolute;
-            inset: 0;
-            opacity: 0.15;
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-
-        .stars {
-            position: absolute;
-            inset: 0;
-        }
-
-        .star {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: var(--gold);
-            border-radius: 50%;
-            animation: twinkle 3s infinite;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.5); }
-        }
-
-        .piano-keys {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 150px;
-            display: flex;
-            opacity: 0.15;
-            z-index: 1;
-        }
-
-        .key {
-            flex: 1;
-            border-right: 1px solid rgba(255,255,255,0.2);
-        }
-
-        .key.black {
-            background: #000;
-            max-width: 30px;
-            height: 100px;
-            position: relative;
-            z-index: 1;
-            margin: 0 -15px;
-        }
-
-        .key.white {
-            background: var(--white);
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            text-align: center;
-            padding: 2rem;
-            max-width: 1200px;
-            animation: fadeInUp 1s ease-out;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero-icon {
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(135deg, var(--gold), var(--light-gold));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 2rem;
-            font-size: 3rem;
-            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            color: var(--white);
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
-            animation: fadeInUp 1s ease-out 0.2s both;
-        }
-
-        .hero h1 .highlight {
-            background: linear-gradient(135deg, var(--gold), var(--light-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 1.5rem;
-            color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 2.5rem;
-            animation: fadeInUp 1s ease-out 0.4s both;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 1s ease-out 0.6s both;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--gold), var(--light-gold));
-            color: var(--navy-blue);
-            padding: 1.0rem 1rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: all 0.3s;
-            border: 3px solid var(--gold);
-            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6);
-        }
-
-        .btn-secondary {
-            background: var(--navy-blue);
-            color: var(--white);
-            padding: 1.2rem 3rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: all 0.3s;
-            border: 3px solid var(--white);
-        }
-
-        .btn-secondary:hover {
-            background: var(--gold);
-            color: var(--navy-blue);
-            transform: translateY(-3px);
-        }
-
-        /* Sections */
-        section {
-            padding: 6rem 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            position: relative;
-            padding-bottom: 1rem;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(135deg, var(--gold), var(--light-gold));
-            border-radius: 2px;
-        }
-
-        /* About Section */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-text h3 {
-            color: var(--gold);
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-        }
-
-        .about-text p {
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-        }
-
-        .values {
-            display: grid;
-            gap: 1rem;
-        }
-
-        .value-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem;
-            background: rgba(212, 175, 55, 0.05);
-            border-left: 4px solid var(--gold);
-            border-radius: 8px;
-            transition: all 0.3s;
-        }
-
-        body.dark-mode .value-item {
-            background: var(--dark-card);
-        }
-
-        .value-item:hover {
-            transform: translateX(10px);
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
-        }
-
-        .value-icon {
-            font-size: 2rem;
-        }
-
-         .about-image {
-             height: 500px;
-             background: url('/images/musical%20instruments%203.png') no-repeat center center/cover;
-             border-radius: 20px;
-             display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 8rem;
-            box-shadow: 0 10px 40px rgba(10, 22, 40, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .about-image::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.1));
-        }
-
-        /* Founder Section */
-        .founder-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: start;
-        }
-
-        .founder-image-container {
-            position: sticky;
-            top: 100px;
-        }
-
-        .founder-about-image {
-            height: 750px;
-            background: url('/images/OLUWAKOYA\ TOYIN.jpg') no-repeat center center/cover;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
-            position: relative;
-            overflow: hidden;
-            margin-bottom: 2rem;
-        }
-
-        .founder-about-image::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.15));
-        }
-
-        .founder-quote {
-            background: linear-gradient(135deg, var(--gold), var(--light-gold));
-            padding: 2rem;
-            border-radius: 15px;
-            position: relative;
-            color: var(--navy-blue);
-        }
-
-        .quote-icon {
-            font-size: 3rem;
-            opacity: 0.3;
-            line-height: 1;
-            margin-bottom: 0.5rem;
-        }
-
-        .founder-quote p {
-            font-size: 1.1rem;
-            font-style: italic;
-            line-height: 1.7;
-            margin: 0;
-        }
-
-        .founder-text h3 {
-            font-size: 2.5rem;
-            background: linear-gradient(135deg, var(--gold), var(--light-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.5rem;
-        }
-
-        .founder-title {
-            font-size: 1.3rem;
-            color: var(--gold);
-            margin-bottom: 2rem;
-            font-weight: 600;
-        }
-
-        .founder-bio {
-            margin-bottom: 3rem;
-        }
-
-        .founder-bio p {
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-            font-size: 1.05rem;
-        }
-
-        .founder-achievements {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-bottom: 3rem;
-            padding: 2rem;
-            background: rgba(212, 175, 55, 0.05);
-            border-radius: 15px;
-            border: 2px solid rgba(212, 175, 55, 0.2);
-        }
-
-        body.dark-mode .founder-achievements {
-            background: var(--dark-card);
-        }
-
-        .achievement-item {
-            text-align: center;
-        }
-
-        .achievement-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-            background: linear-gradient(135deg, var(--gold), var(--light-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.5rem;
-        }
-
-        .achievement-label {
-            font-size: 0.95rem;
-            color: #888;
-        }
-
-        .founder-credentials {
-            background: rgba(212, 175, 55, 0.05);
-            padding: 2rem;
-            border-radius: 15px;
-            border-left: 4px solid var(--gold);
-        }
-
-        body.dark-mode .founder-credentials {
-            background: var(--dark-card);
-        }
-
-        .founder-credentials h4 {
-            color: var(--gold);
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-        }
-
-        .founder-credentials ul {
-            list-style: none;
-            display: grid;
-            gap: 0.8rem;
-        }
-
-        .founder-credentials li {
-            padding: 0.8rem 0;
-            padding-left: 2rem;
-            position: relative;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
-        }
-
-        .founder-credentials li:last-child {
-            border-bottom: none;
-        }
-
-        .founder-credentials li::before {
-            content: '🎓';
-            position: absolute;
-            left: 0;
-            font-size: 1.2rem;
-        }
-
-        /* Programs Section */
-        .programs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .program-card {
-            padding: 2.5rem;
-            border-radius: 20px;
-            background: var(--white);
-            border: 2px solid var(--gold);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        body.dark-mode .program-card {
-            background: var(--dark-card);
-        }
-
-        .program-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 5px;
-            background: linear-gradient(135deg, var(--gold), var(--light-gold));
-        }
-
-        .program-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
-        }
-
-        .program-icon {
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, var(--gold), var(--light-gold));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .program-card h3 {
-            color: var(--gold);
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .program-card .price {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: var(--gold);
-            margin: 1rem 0;
-        }
-
-        .program-card ul {
-            list-style: none;
-            margin: 1.5rem 0;
-        }
-
-        .program-card li {
-            padding: 0.5rem 0;
-            padding-left: 1.5rem;
-            position: relative;
-        }
-
-        .program-card li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--gold);
-            font-weight: bold;
-        }
-
-        /* Gallery Section */
-        .gallery-container {
-            position: relative;
-            max-width: 900px;
-            margin: 0 auto;
-            height: 500px;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-        }
-
-        .gallery-container img{
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .gallery-slide {
-            display: none;
-            width: 100%;
-            height: 100%;
-            align-items: center;
-            justify-content: center;
-            font-size: 10rem;
-            background: linear-gradient(135deg, var(--deep-blue), var(--navy-blue));
-            position: relative;
-        }
-
-        .gallery-slide.active {
-            display: flex;
-            animation: slideIn 0.5s ease-out;
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .gallery-controls {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .gallery-btn {
-            background: linear-gradient(135deg, var(--gold), var(--light-gold));
-            color: var(--navy-blue);
-            width: 50px;
-            height: 50px;
-            border: none;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.5rem;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .gallery-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
-        }
-
-        /* Testimonials */
-        .testimonials-container {
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .testimonial {
-            display: none;
-            text-align: center;
-            padding: 3rem;
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0.1));
-            border-radius: 20px;
-            border: 2px solid var(--gold);
-        }
-
-        body.dark-mode .testimonial {
-            background: var(--dark-card);
-        }
-
-        .testimonial.active {
-            display: block;
-            animation: fadeIn 0.5s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .testimonial-text {
-            font-size: 1.3rem;
-            font-style: italic;
-            margin-bottom: 2rem;
-            line-height: 1.8;
-        }
-
-        .testimonial-author {
-            font-weight: bold;
-            color: var(--gold);
-            font-size: 1.2rem;
-        }
-
-        .testimonial-role {
-            color: #888;
-            margin-top: 0.5rem;
-        }
-
-        .testimonial-controls {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        /* Contact Section */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-        }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .form-group label {
-            font-weight: 600;
-            color: var(--gold);
-        }
-
-        .form-group input,
-        .form-group textarea {
-            padding: 1rem;
-            border: 2px solid var(--gold);
-            border-radius: 10px;
-            background: transparent;
-            color: inherit;
-            font-family: inherit;
-            transition: all 0.3s;
-        }
-
-        body.dark-mode .form-group input,
-        body.dark-mode .form-group textarea {
-            background: var(--dark-card);
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
-        }
-
-        .form-group textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            padding: 1.5rem;
-            background: rgba(212, 175, 55, 0.05);
-            border-radius: 15px;
-            border-left: 4px solid var(--gold);
-        }
-
-        body.dark-mode .contact-item {
-            background: var(--dark-card);
-        }
-
-        .contact-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--gold), var(--light-gold));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--navy-blue);
-            color: var(--white);
-            padding: 3rem 2rem 1rem;
-        }
-
-        body.dark-mode footer {
-            background: var(--dark-card);
-        }
-
-        .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-section h3 {
-            color: var(--gold);
-            margin-bottom: 1rem;
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section a {
-            color: var(--white);
-            text-decoration: none;
-            display: block;
-            padding: 0.5rem 0;
-            transition: color 0.3s;
-        }
-
-        .footer-section a:hover {
-            color: var(--gold);
-        }
-
-       .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .social-links a {
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 0;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-        .social-links a svg {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
-        }
-
-        .social-links a:hover {
-            background: var(--coral);
-            transform: translateY(-5px);
-        }
-        .social-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--gold), var(--light-gold));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--navy-blue);
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-
-        .social-icon:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(212, 175, 55, 0.3);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                position: fixed;
-                top: 80px;
-                left: -100%;
-                flex-direction: column;
-                background: var(--navy-blue);
-                width: 100%;
-                padding: 2rem;
-                transition: left 0.3s;
-                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            }
-
-            body.dark-mode .nav-links {
-                background: var(--dark-bg);
-            }
-
-            .nav-links.active {
-                left: 0;
-            }
-
-            .mobile-toggle {
-                display: block;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero p {
-                font-size: 1.2rem;
-            }
-
-            .about-content,
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .founder-content {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-
-            .founder-image-container {
-                position: relative;
-                top: 0;
-            }
-
-            .founder-about-image {
-                height: 750px;
-            }
-
-            .founder-achievements {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
-            .founder-text h3 {
-                font-size: 2rem;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TY Music Empire - Premium Music Education</title>
+  <meta name="description" content="TY Music Empire - Premium music education in Lagos, Nigeria. Expert keyboard training, instrument sales, repairs, choir training and more. Founded 2015." />
+  <meta name="keywords" content="music lessons Lagos, keyboard training Nigeria, piano lessons, music education, TY Music Empire, instrument repair Lagos" />
+  <meta name="author" content="TY Music Empire" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="TY Music Empire - Premium Music Education" />
+  <meta property="og:description" content="Expert keyboard training and music education in Lagos, Nigeria since 2015." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tymusicempire.com.ng" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicSchool",
+    "name": "TY Music Empire",
+    "description": "Premium music education and keyboard training",
+    "url": "https://tymusicempire.com.ng",
+    "telephone": "+2349035957764",
+    "email": "tymuzikschool@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
+    "founder": { "@type": "Person", "name": "Toyin Oluwakoya" },
+    "foundingDate": "2015"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg:        #071325;
+      --bg-card:   #0f1e35;
+      --bg-high:   #1a2d48;
+      --gold:      #e9c349;
+      --gold-dim:  #c7a32b;
+      --gold-pale: #f4e8a8;
+      --blue:      #adc8f5;
+      --navy:      #0a1628;
+      --text:      #d7e3fc;
+      --muted:     #7a8fb5;
+      --border:    rgba(233,195,73,0.15);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+      --radius-xl: 48px;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+    /* ── SELECTION ── */
+    ::selection { background: rgba(233,195,73,0.3); color: var(--gold); }
+
+    /* ── TYPOGRAPHY ── */
+    .font-serif { font-family: 'Playfair Display', serif; }
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; line-height: 1.15; }
+    p { color: var(--muted); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 6rem 0; }
+
+    /* ── GLASS ── */
+    .glass {
+      background: rgba(15,30,53,0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+    }
+
+    /* ── BUTTON ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2rem; border-radius: 999px;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; transition: all 0.3s; border: none; text-decoration: none;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #d4b041);
+      color: var(--navy);
+      box-shadow: 0 8px 24px rgba(233,195,73,0.25);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(233,195,73,0.4); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid rgba(215,227,252,0.25);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.06); border-color: var(--gold); color: var(--gold); }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold);
+      background: rgba(233,195,73,0.08);
+      border: 1px solid rgba(233,195,73,0.2);
+      padding: 0.4rem 1rem; border-radius: 999px; margin-bottom: 1.5rem;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .section-title .accent { color: var(--gold); font-style: italic; }
+    .title-bar {
+      width: 60px; height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-pale));
+      border-radius: 2px; margin-bottom: 3rem;
+    }
+    .title-bar.center { margin-left: auto; margin-right: auto; }
+
+    /* ═══════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════ */
+    #navbar {
+      position: fixed; top: 0; width: 100%; z-index: 900;
+      transition: all 0.4s;
+      padding: 1.25rem 0;
+    }
+    #navbar.scrolled {
+      background: rgba(7,19,37,0.92);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.4);
+      padding: 0.75rem 0;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--gold); text-decoration: none;
+    }
+    .nav-logo img { width: 38px; height: 38px; object-fit: contain; }
+    .nav-links {
+      display: flex; align-items: center; gap: 0.25rem; list-style: none;
+    }
+    .nav-links a {
+      padding: 0.5rem 0.9rem; border-radius: 8px;
+      color: rgba(215,227,252,0.75); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); background: rgba(233,195,73,0.07); }
+    .nav-links a.active { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .theme-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer; display: flex; align-items: center;
+      justify-content: center; transition: all 0.3s;
+    }
+    .theme-btn:hover { background: rgba(233,195,73,0.1); color: var(--gold); border-color: var(--gold); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--text); border-radius: 2px; transition: all 0.3s;
+    }
+
+    /* ═══════════════════════════════════
+       HERO
+    ═══════════════════════════════════ */
+    #hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+      background: var(--bg);
+      padding-top: 5rem;
+    }
+    .hero-bg-img {
+      position: absolute; inset: 0;
+      background: url('/images/bg.jpg') no-repeat center center / cover;
+      opacity: 0.12;
+    }
+    .hero-glow-1 {
+      position: absolute; top: 15%; left: -10%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(233,195,73,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute; bottom: 10%; right: -5%;
+      width: 450px; height: 450px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(173,200,245,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+      position: relative; z-index: 2;
+    }
+    .hero-content { animation: fadeUp 0.8s ease both; }
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: var(--text); margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+    .hero-content h1 .gold { color: var(--gold); font-style: italic; }
+    .hero-content > p {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 480px; margin-bottom: 2.5rem; line-height: 1.75;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem;
+      padding-top: 2rem; border-top: 1px solid var(--border);
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--gold);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+
+    .hero-visual { animation: fadeUp 0.8s ease 0.2s both; }
+    .hero-img-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .hero-img-wrap img {
+      width: 100%; height: 520px; object-fit: cover;
+      filter: grayscale(20%);
+      border-radius: var(--radius-lg);
+      transition: filter 0.5s;
+    }
+    .hero-img-wrap:hover img { filter: grayscale(0%); }
+    .hero-img-wrap::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(233,195,73,0.08), transparent 60%);
+      z-index: 1; border-radius: var(--radius-lg);
+    }
+    .hero-badge {
+      position: absolute; bottom: 2rem; left: 2rem; z-index: 2;
+      padding: 1rem 1.5rem; border-radius: var(--radius-md);
+    }
+    .hero-badge .stars { display: flex; gap: 2px; margin-bottom: 0.4rem; color: var(--gold); }
+    .hero-badge p { font-weight: 700; color: var(--text); font-size: 0.9rem; margin: 0; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════════════════════════════
+       SERVICES (NEW)
+    ═══════════════════════════════════ */
+    #services { background: var(--bg-card); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      padding: 2rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(26,45,72,0.4);
+      transition: all 0.35s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-pale));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s;
+    }
+    .service-card:hover { transform: translateY(-6px); border-color: rgba(233,195,73,0.35); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(233,195,73,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); margin-bottom: 1.25rem;
+      transition: background 0.3s;
+    }
+    .service-card:hover .service-icon { background: rgba(233,195,73,0.18); }
+    .service-card h3 { color: var(--text); font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .service-card p { font-size: 0.9rem; line-height: 1.6; }
+
+    /* ═══════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════ */
+    #about { background: var(--bg); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .about-img-wrap {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .about-img-wrap img {
+      width: 100%; height: 520px; object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+    .about-img-badge {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      padding: 1.5rem 2rem; border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .about-img-badge .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 700; color: var(--gold);
+    }
+    .about-img-badge .lbl { font-size: 0.75rem; color: var(--muted); }
+    .about-text .section-label { display: inline-flex; }
+    .about-text p { margin-bottom: 1.25rem; line-height: 1.8; }
+    .values-list { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 2rem; }
+    .value-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.25rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(26,45,72,0.3);
+      transition: all 0.3s;
+    }
+    .value-item:hover { border-color: var(--gold); transform: translateX(6px); }
+    .value-item .vi { color: var(--gold); flex-shrink: 0; }
+    .value-item strong { color: var(--text); font-size: 0.95rem; display: block; }
+    .value-item span { font-size: 0.82rem; color: var(--muted); }
+
+    /* ═══════════════════════════════════
+       FOUNDER
+    ═══════════════════════════════════ */
+    #founder { background: var(--bg-card); }
+    .founder-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start;
+    }
+    .founder-img-sticky { position: sticky; top: 100px; }
+    .founder-img {
+      width: 100%; height: 700px;
+      background: url('/images/OLUWAKOYA TOYIN.jpg') no-repeat top center / cover;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+      position: relative; overflow: hidden;
+    }
+    .founder-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(7,19,37,0.7));
+      border-radius: var(--radius-lg);
+    }
+    .founder-quote-card {
+      margin-top: 1.5rem; padding: 1.75rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--gold), #c9a030);
+      color: var(--navy);
+    }
+    .founder-quote-card .q-icon { font-size: 2.5rem; opacity: 0.3; line-height: 1; color: var(--navy); }
+    .founder-quote-card p { color: var(--navy); font-style: italic; font-size: 0.95rem; line-height: 1.7; margin: 0; }
+
+    .founder-info h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      background: linear-gradient(135deg, var(--gold), var(--gold-pale));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .founder-title { color: var(--gold); font-weight: 600; font-size: 1.05rem; margin-bottom: 2rem; }
+    .founder-bio p { color: var(--muted); line-height: 1.8; margin-bottom: 1.25rem; font-size: 1rem; }
+    .founder-stats {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.5rem; padding: 2rem;
+      border-radius: var(--radius-md); border: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .fstat { text-align: center; }
+    .fstat .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--gold), var(--gold-pale));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .fstat .lbl { font-size: 0.78rem; color: var(--muted); }
+    .founder-creds { padding: 2rem; border-radius: var(--radius-md); border: 1px solid var(--border); }
+    .founder-creds h4 { color: var(--gold); margin-bottom: 1.25rem; font-size: 1.05rem; }
+    .founder-creds ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .founder-creds li {
+      display: flex; align-items: center; gap: 0.75rem;
+      color: var(--muted); font-size: 0.92rem;
+      padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);
+    }
+    .founder-creds li:last-child { border-bottom: none; padding-bottom: 0; }
+    .founder-creds li .icon { color: var(--gold); flex-shrink: 0; }
+
+    /* ═══════════════════════════════════
+       PROGRAMS
+    ═══════════════════════════════════ */
+    #programs { background: var(--bg); }
+    .programs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .prog-card {
+      padding: 2.5rem; border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: rgba(15,30,53,0.6);
+      display: flex; flex-direction: column;
+      transition: all 0.35s; position: relative; overflow: hidden;
+    }
+    .prog-card.featured {
+      border-color: rgba(233,195,73,0.4);
+      background: rgba(26,45,72,0.7);
+      transform: translateY(-8px);
+    }
+    .featured-badge {
+      position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--gold), #d4b041);
+      color: var(--navy); font-size: 0.7rem; font-weight: 700;
+      padding: 0.3rem 1.25rem; border-radius: 0 0 12px 12px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .prog-card:hover:not(.featured) { transform: translateY(-6px); border-color: rgba(233,195,73,0.3); }
+    .prog-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: rgba(233,195,73,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); margin-bottom: 1.5rem;
+    }
+    .prog-card h3 { color: var(--text); font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .prog-card > p { font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .prog-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .prog-price span { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+    .prog-price-2 { color: var(--gold); font-weight: 600; font-size: 1.1rem; margin-bottom: 1.5rem; }
+    .prog-price-2 span { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+    .prog-features { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.7rem; }
+    .prog-features li {
+      display: flex; align-items: center; gap: 0.65rem;
+      font-size: 0.9rem; color: var(--muted);
+    }
+    .prog-features li .chk { color: var(--gold); flex-shrink: 0; }
+    .prog-card .btn { margin-top: auto; justify-content: center; }
+
+    /* ═══════════════════════════════════
+       GALLERY
+    ═══════════════════════════════════ */
+    #gallery { background: var(--bg-card); }
+    .gallery-mosaic {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 260px);
+      gap: 1rem;
+    }
+    .gal-item {
+      border-radius: var(--radius-md); overflow: hidden;
+      position: relative; cursor: pointer;
+    }
+    .gal-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gal-item:nth-child(4) { grid-column: span 2; }
+    .gal-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .gal-item:hover img { transform: scale(1.08); }
+    .gal-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(7,19,37,0.8), transparent);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end; padding: 1.5rem;
+    }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+    .gal-overlay p { color: var(--text); font-weight: 600; font-size: 0.95rem; margin: 0; }
+
+    /* ═══════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════ */
+    #testimonials { background: var(--bg); }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .testi-card {
+      padding: 2rem; border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(15,30,53,0.5);
+      position: relative; overflow: hidden;
+      transition: all 0.3s;
+    }
+    .testi-card:hover { border-color: rgba(233,195,73,0.3); transform: translateY(-4px); }
+    .quote-icon {
+      color: var(--gold); opacity: 0.15;
+      position: absolute; top: 1rem; left: 1.5rem;
+    }
+    .testi-text {
+      font-style: italic; color: rgba(173,200,245,0.8);
+      font-size: 0.95rem; line-height: 1.75;
+      margin-bottom: 1.5rem; position: relative; z-index: 1;
+    }
+    .testi-author { display: flex; align-items: center; gap: 0.85rem; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(233,195,73,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: var(--gold); font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .testi-name { color: var(--text); font-weight: 600; font-size: 0.9rem; }
+    .testi-role { color: var(--muted); font-size: 0.78rem; }
+
+    /* ═══════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════ */
+    #contact { background: var(--bg-card); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .contact-form-wrap {
+      padding: 3rem; border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+    }
+    .contact-form-wrap h3 { color: var(--text); font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .contact-form-wrap > p { font-size: 0.9rem; margin-bottom: 2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.25rem; }
+    .field label { color: var(--muted); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .field input, .field textarea, .field select {
+      background: rgba(7,19,37,0.8);
+      border: 1.5px solid rgba(69,71,76,0.5);
+      border-radius: 12px; padding: 0.9rem 1rem;
+      color: var(--text); font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; transition: border-color 0.2s;
+      width: 100%;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      outline: none; border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(233,195,73,0.12);
+    }
+    .field select option { background: var(--bg-card); }
+    .field textarea { min-height: 130px; resize: vertical; }
+    .consent-row {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .consent-row input[type="checkbox"] {
+      width: 18px; height: 18px; margin-top: 0.2rem;
+      accent-color: var(--gold); flex-shrink: 0; cursor: pointer;
+    }
+    .consent-row label {
+      font-size: 0.82rem; color: var(--muted); cursor: pointer; line-height: 1.6;
+    }
+    .consent-row a { color: var(--gold); }
+    .form-btn {
+      width: 100%; justify-content: center; padding: 1rem;
+      font-size: 1rem;
+    }
+
+    .contact-info { padding-top: 1rem; }
+    .contact-info h3 { color: var(--text); font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .contact-info > p { font-size: 0.9rem; margin-bottom: 2rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; }
+    .c-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.25rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(26,45,72,0.3);
+      transition: all 0.3s;
+    }
+    .c-item:hover { border-color: rgba(233,195,73,0.3); }
+    .c-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(233,195,73,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); flex-shrink: 0;
+    }
+    .c-item h4 { color: var(--text); font-size: 0.88rem; font-weight: 700; margin-bottom: 0.15rem; font-family: 'DM Sans'; }
+    .c-item p { color: var(--muted); font-size: 0.85rem; margin: 0; }
+    .social-row { display: flex; gap: 0.75rem; }
+    .soc-btn {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(26,45,72,0.5); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); transition: all 0.3s; text-decoration: none;
+    }
+    .soc-btn:hover { background: rgba(233,195,73,0.1); border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+
+    /* ═══════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════ */
+    footer {
+      background: #030d1a;
+      border-top: 1px solid rgba(233,195,73,0.1);
+      padding: 4rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin: 1rem 0 1.5rem; }
+    .footer-brand .soc-row { display: flex; gap: 0.6rem; }
+    footer h4 { color: var(--text); font-size: 0.9rem; font-weight: 700; margin-bottom: 1.25rem; font-family: 'DM Sans'; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    footer ul a {
+      color: var(--muted); font-size: 0.88rem; text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer ul a:hover { color: var(--gold); }
+    .footer-bottom {
+      padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.82rem; color: var(--muted); margin: 0; }
+
+    /* ═══════════════════════════════════
+       MODALS (Privacy & Terms)
+    ═══════════════════════════════════ */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(3,13,26,0.85);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    .modal-box {
+      background: #0f1e35;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 760px; width: 100%;
+      max-height: 85vh; overflow: hidden;
+      display: flex; flex-direction: column;
+      animation: slideUp 0.3s ease;
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.75rem 2rem; border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .modal-head h2 { color: var(--gold); font-size: 1.5rem; }
+    .modal-close {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--muted); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .modal-close:hover { background: rgba(255,50,50,0.1); color: #ff6b6b; border-color: rgba(255,100,100,0.3); }
+    .modal-body {
+      padding: 2rem; overflow-y: auto;
+      flex: 1;
+    }
+    .modal-body h3 {
+      color: var(--text); font-size: 1rem; font-weight: 700;
+      margin-top: 1.75rem; margin-bottom: 0.6rem;
+      padding-bottom: 0.5rem; border-bottom: 1px solid rgba(233,195,73,0.15);
+      font-family: 'DM Sans'; text-transform: uppercase;
+      letter-spacing: 0.05em; font-size: 0.85rem;
+    }
+    .modal-body h3:first-child { margin-top: 0; }
+    .modal-body p { color: var(--muted); font-size: 0.9rem; line-height: 1.75; margin-bottom: 0.75rem; }
+    .modal-body ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; padding: 0; }
+    .modal-body ul li {
+      color: var(--muted); font-size: 0.88rem;
+      padding: 0.5rem 0.75rem; border-radius: 8px;
+      background: rgba(26,45,72,0.3);
+      display: flex; align-items: flex-start; gap: 0.6rem;
+    }
+    .modal-body ul li::before { content: '→'; color: var(--gold); flex-shrink: 0; }
+    .modal-date { color: var(--muted); font-size: 0.8rem; font-style: italic; margin-bottom: 1.5rem; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ═══════════════════════════════════
+       NOTIFICATION TOAST
+    ═══════════════════════════════════ */
+    .toast {
+      position: fixed; top: 90px; right: 1.5rem;
+      padding: 1rem 1.5rem; border-radius: var(--radius-sm);
+      color: white; font-weight: 500; font-size: 0.9rem;
+      z-index: 9998; max-width: 380px;
+      display: flex; align-items: center; gap: 0.75rem;
+      animation: slideInRight 0.4s ease;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .toast.success { background: linear-gradient(135deg, #10b981, #059669); }
+    .toast.error { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ═══════════════════════════════════
+       LIGHT MODE
+    ═══════════════════════════════════ */
+    body.light {
+      --bg: #f8f4ea;
+      --bg-card: #f0ead8;
+      --bg-high: #e8dfc6;
+      --text: #1a2d48;
+      --muted: #5a6e8a;
+      --border: rgba(199,163,43,0.2);
+      --navy: #0a1628;
+    }
+    body.light .glass { background: rgba(240,234,216,0.7); }
+    body.light .hero-bg-img { opacity: 0.06; }
+    body.light footer { background: #e8dfc6; }
+    body.light .field input,
+    body.light .field textarea,
+    body.light .field select { background: rgba(240,234,216,0.8); color: var(--text); }
+
+    /* ═══════════════════════════════════
+       MOBILE NAV
+    ═══════════════════════════════════ */
+    .mobile-nav {
+      position: fixed; top: 0; left: -100%; width: 80%; max-width: 320px;
+      height: 100vh; z-index: 990;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      padding: 6rem 2rem 2rem;
+      transition: left 0.35s ease;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .mobile-nav.open { left: 0; }
+    .mobile-nav a {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.85rem 1rem; border-radius: var(--radius-sm);
+      color: var(--muted); text-decoration: none;
+      font-weight: 500; transition: all 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--gold); background: rgba(233,195,73,0.07); }
+    .mobile-overlay {
+      position: fixed; inset: 0; z-index: 980;
+      background: rgba(0,0,0,0.5); display: none;
+    }
+    .mobile-overlay.open { display: block; }
+
+    /* ═══════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .founder-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .founder-img-sticky { position: relative; top: 0; }
+      .founder-img { height: 420px; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 4rem 0; }
+      .nav-links, .nav-actions .btn { display: none; }
+      .hamburger { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-mosaic {
+        grid-template-columns: repeat(2,1fr);
+        grid-template-rows: auto;
+      }
+      .gal-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+      .gal-item:nth-child(4) { grid-column: span 2; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-content h1 { font-size: 2rem; }
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+      .founder-stats { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body class="light-mode">
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <img src="images/logo.png" alt="logo">
-                <span>TY Music Empire</span>
-            </div>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#founder">Founder</a></li>
-                <li><a href="#programs">Programs</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#testimonials">Testimonials</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><button class="theme-toggle" id="themeToggle">🌙</button></li>
-                <li><a href="#contact" class="cta-button">Enroll Now</a></li>
-            </ul>
-            <button class="mobile-toggle" id="mobileToggle">☰</button>
-        </div>
-    </nav>
+<body>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="texture-overlay"></div>
-        <div class="stars" id="starsContainer"></div>
-        <div class="piano-keys" id="pianoKeys"></div>
-        
-        <div class="hero-content">
-            <h1>Expert Music Solutions for <span class="highlight">You and Yours</span></h1>
-            <p>Premium Keyboard Training for Children, Teens, and Beginners</p>
-            <div class="hero-buttons">
-                <a href="#contact" class="btn-primary">Book a Free Assessment</a>
-                <a href="#programs" class="btn-secondary">View Programs</a>
-            </div>
-        </div>
-    </section>
+<!-- ══════════════════════════════════
+     NAVIGATION
+══════════════════════════════════ -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo">
+      <img src="images/logo.png" alt="TY Music Empire Logo" onerror="this.style.display='none'" />
+      TY Music Empire
+    </a>
 
-    <!-- About Section -->
-    <section id="about">
-        <h2 class="section-title">About TY Music Empire</h2>
-        <div class="about-content">
-            <div class="about-text">
-                <h3>Where Musical Excellence Begins</h3>
-                <p>TY Music Empire is a premium music education brand dedicated to nurturing musical excellence in children, teens, and adults. We offer structured keyboard and music training through private and small-group classes, both online and in-person.</p>
-                <p>Our approach combines solid music foundations, disciplined practice, creativity, and confidence-building, helping students grow musically and personally.</p>
-                
-                <div class="values">
-                    <div class="value-item">
-                        <div class="value-icon">🎯</div>
-                        <div>
-                            <strong>Structured Learning</strong>
-                            <p>Progressive curriculum designed for steady growth</p>
-                        </div>
-                    </div>
-                    <div class="value-item">
-                        <div class="value-icon">💪</div>
-                        <div>
-                            <strong>Confidence Building</strong>
-                            <p>Regular performances and supportive environment</p>
-                        </div>
-                    </div>
-                    <div class="value-item">
-                        <div class="value-icon">📈</div>
-                        <div>
-                            <strong>Personal Growth</strong>
-                            <p>Developing both musical and life skills</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="about-image"></div>
-        </div>
-    </section>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#founder">Founder</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
 
-    <!-- Founder Section -->
-    <section id="founder" style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.03), rgba(212, 175, 55, 0.08));">
-        <h2 class="section-title">Meet Our Founder</h2>
-        <div class="founder-content">
-            <div class="founder-image-container">
-                <div class="founder-about-image"></div>
-                <div class="founder-quote">
-                    <div class="quote-icon">❝</div>
-                    <p>"Music education is not just about teaching notes and rhythms—it's about unlocking potential and building confidence that lasts a lifetime."</p>
-                </div>
-            </div>
-            <div class="founder-text">
-                <h3>Toyin Olwakoya</h3>
-                <p class="founder-title">Founder & Lead Instructor</p>
-                
-                <div class="founder-bio">
-                    <p>With over a decade of experience in music education, Toyin Olwakoya founded TY Music Empire with a vision to make quality music education accessible to every aspiring musician in Nigeria and beyond.</p>
-
-                    <p>A classically trained pianist and certified music educator, Toyin has dedicated his career to developing innovative teaching methods that make learning music both enjoyable and effective. His passion for nurturing young talent has transformed hundreds of students from complete beginners into confident performers.</p>
-
-                    <p>Under his leadership, TY Music Empire has become known for its structured curriculum, personalized approach, and commitment to excellence. Toyin believes that every student has unique musical potential waiting to be discovered and developed.</p>
-                </div>
-
-                <div class="founder-achievements">
-                    <div class="achievement-item">
-                        <div class="achievement-number">10+</div>
-                        <div class="achievement-label">Years Teaching</div>
-                    </div>
-                    <div class="achievement-item">
-                        <div class="achievement-number">200+</div>
-                        <div class="achievement-label">Students Trained</div>
-                    </div>
-                    <div class="achievement-item">
-                        <div class="achievement-number">50+</div>
-                        <div class="achievement-label">Recitals Organized</div>
-                    </div>
-                </div>
-
-                <div class="founder-credentials">
-                    <h4>Qualifications & Certifications</h4>
-                    <ul>
-                        <li>Certified Music Educator</li>
-                        <li>Classical Piano Performance</li>
-                        <li>Child Development Specialist</li>
-                        <li>ABRSM Certified Instructor</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Programs Section -->
-    <section id="programs">
-        <h2 class="section-title">Our Programs</h2>
-        <div class="programs-grid">
-            <div class="program-card">
-                <div class="program-icon">👤</div>
-                <h3>Private Lessons</h3>
-                <p>One-on-one personalized instruction tailored to your learning pace and goals.</p>
-                <div class="price">₦40,000/week</div>
-                <div class="price">₦70,000/twice weekly</div>
-                <ul>
-                    <li>Personalized attention</li>
-                    <li>Flexible scheduling</li>
-                    <li>Custom learning plan</li>
-                    <li>Rapid progress</li>
-                </ul>
-                <a href="#contact" class="cta-button" style="display: inline-block; margin-top: 1rem;">Enroll Now</a>
-            </div>
-
-            <div class="program-card">
-                <div class="program-icon">👥</div>
-                <h3>Small Group Classes</h3>
-                <p>Interactive group learning that builds camaraderie and musical skills together.</p>
-                <div class="price">₦25,000/month</div>
-                <ul>
-                    <li>Interactive learning</li>
-                    <li>Peer motivation</li>
-                    <li>Supportive environment</li>
-                    <li>Group performances</li>
-                </ul>
-                <a href="#contact" class="cta-button" style="display: inline-block; margin-top: 1rem;">Enroll Now</a>
-            </div>
-
-            <div class="program-card">
-                <div class="program-icon">🎭</div>
-                <h3>Online Recitals</h3>
-                <p>Three recitals per year to showcase progress and build performance confidence.</p>
-                <div class="price">Included</div>
-                <ul>
-                    <li>3 times per year</li>
-                    <li>Build confidence</li>
-                    <li>Track progress</li>
-                    <li>Family-friendly</li>
-                </ul>
-                <a href="#contact" class="cta-button" style="display: inline-block; margin-top: 1rem;">Enroll Now</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section id="gallery">
-        <h2 class="section-title">Student Moments</h2>
-        <div class="gallery-container">
-            <div class="gallery-slide active"><img src="/images/musical%20instruments%202.jpg" alt="Musical instruments"></div>
-            <div class="gallery-slide"><img src="/images/musical%20instruments%203.png" alt="Musical instruments"></div>
-            <div class="gallery-slide"><img src="/images/musical%20instruments.jpg" alt="Musical instruments"></div>
-            <div class="gallery-slide">🎹</div>
-        </div>
-        <div class="gallery-controls">
-            <button class="gallery-btn" onclick="prevSlide()">❮</button>
-            <button class="gallery-btn" onclick="nextSlide()">❯</button>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section id="testimonials">
-        <h2 class="section-title">What Parents Say</h2>
-        <div class="testimonials-container">
-            <div class="testimonial active">
-                <p class="testimonial-text">"My daughter's confidence has soared since joining TY Music Empire. The structured approach to keyboard training is exactly what we were looking for."</p>
-                <div class="testimonial-author">Mrs. Adebayo</div>
-                <div class="testimonial-role">Parent of 8-year-old student</div>
-            </div>
-            
-            <div class="testimonial">
-                <p class="testimonial-text">"The transition from beginner to playing full songs was incredibly fast. The teachers are patient, professional, and truly skilled."</p>
-                <div class="testimonial-author">Mr. Johnson</div>
-                <div class="testimonial-role">Adult Student</div>
-            </div>
-
-            <div class="testimonial-controls">
-                <button class="gallery-btn" onclick="prevTestimonial()">❮</button>
-                <button class="gallery-btn" onclick="nextTestimonial()">❯</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-    <h2 class="section-title">Start Your Journey</h2>
-    <div class="contact-grid">
-        <form class="contact-form" id="contactForm">
-            <div class="form-group">
-                <label>Full Name <span style="color: var(--error);">*</span></label>
-                <input type="text" name="name" placeholder="Enter your name" required>
-            </div>
-            <div class="form-group">
-                <label>Email Address <span style="color: var(--error);">*</span></label>
-                <input type="email" name="email" placeholder="Enter your email" required>
-            </div>
-            <div class="form-group">
-                <label>Phone Number</label>
-                <input type="tel" name="phone" placeholder="Enter your phone number (optional)">
-            </div>
-            <div class="form-group">
-                <label>Interest <span style="color: var(--error);">*</span></label>
-                <select name="interest" required style="padding: 1rem; border: 2px solid var(--gold); border-radius: 10px; background: transparent; color: inherit; font-family: inherit; font-size: 1rem;">
-                    <option value="">Select a program...</option>
-                    <option value="Private Lessons">Private Lessons</option>
-                    <option value="Group Classes">Small Group Classes</option>
-                    <option value="Online Recitals">Online Recitals</option>
-                    <option value="General Inquiry">General Inquiry</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Message <span style="color: var(--error);">*</span></label>
-                <textarea name="message" placeholder="Tell us about your musical goals..." required></textarea>
-            </div>
-            
-            <!-- Privacy Consent - CRITICAL FOR GOOGLE SAFE BROWSING -->
-            <div class="form-group" style="margin: 1.5rem 0;">
-                <label style="display: flex; align-items: start; gap: 0.8rem; cursor: pointer; color: inherit; text-transform: none; letter-spacing: normal; font-weight: 400;">
-                    <input type="checkbox" name="privacy_consent" required style="margin-top: 0.3rem; width: 20px; height: 20px; cursor: pointer;">
-                    <span style="line-height: 1.6;">
-                        I agree to the <a href="privacy.html" style="color: var(--gold); text-decoration: underline;">Privacy Policy</a> and consent to TY Music Empire storing and processing my information to respond to this inquiry. Your data will never be shared with third parties. <span style="color: var(--error);">*</span>
-                    </span>
-                </label>
-            </div>
-
-            <button type="submit" class="cta-button" id="submitBtn" style="border:none; cursor:pointer;">
-                📧 Send Message
-            </button>
-        </form>
-
-        <div class="contact-info">
-            <div class="contact-item">
-                <div class="contact-icon">📍</div>
-                <div>
-                    <h3>Location</h3>
-                    <p>Lagos, Nigeria</p>
-                </div>
-            </div>
-            <div class="contact-item">
-                <div class="contact-icon">📞</div>
-                <div>
-                    <h3>Phone</h3>
-                    <p>+234 800 123 4567</p>
-                </div>
-            </div>
-            <div class="contact-item">
-                <div class="contact-icon">📧</div>
-                <div>
-                    <h3>Email</h3>
-                    <p>tymuzikschool@gmail.co</p>
-                </div>
-            </div>
-            
-            <!-- Business Registration Info - CRITICAL FOR TRUST -->
-            <div class="contact-item" style="background: rgba(199, 163, 43, 0.1); border: 2px solid var(--gold);">
-                <div class="contact-icon">🏢</div>
-                <div>
-                    <h3>Registered Business</h3>
-                    <p style="font-size: 0.9rem; opacity: 0.9;">
-                        TY Music Empire is a registered music education provider in Nigeria.<br>
-                        <strong>Founded:</strong> 2015<br>
-                        <strong>Business Type:</strong> Music Education Services
-                    </p>
-                </div>
-            </div>
-        </div>
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+        <i data-lucide="moon" width="16" height="16"></i>
+      </button>
+      <a href="#contact" class="btn btn-gold" style="padding: 0.65rem 1.5rem; font-size: 0.88rem;">
+        Enroll Now
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    
-    <!-- Enhanced Privacy Notice -->
-    <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(199, 163, 43, 0.05); border-left: 4px solid var(--gold); border-radius: 8px;">
-        <h4 style="color: var(--gold); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
-            🔒 Your Privacy Matters
-        </h4>
-        <p style="font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.8rem;">
-            We collect only the information necessary to respond to your inquiry and provide our services. Your data is:
-        </p>
-        <ul style="font-size: 0.9rem; line-height: 1.8; opacity: 0.9; margin-left: 1.5rem;">
-            <li>✓ Stored securely and never sold to third parties</li>
-            <li>✓ Used only to contact you about your inquiry</li>
-            <li>✓ Processed in accordance with Nigerian data protection laws</li>
-            <li>✓ Deletable upon request by emailing tymuzikschool@gmail.com</li>
-        </ul>
+  </div>
+</nav>
+
+<!-- Mobile Navigation -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#hero" class="mobile-link"><i data-lucide="home" width="18" height="18"></i> Home</a>
+  <a href="#services" class="mobile-link"><i data-lucide="music" width="18" height="18"></i> Services</a>
+  <a href="#about" class="mobile-link"><i data-lucide="info" width="18" height="18"></i> About</a>
+  <a href="#founder" class="mobile-link"><i data-lucide="user" width="18" height="18"></i> Founder</a>
+  <a href="#programs" class="mobile-link"><i data-lucide="graduation-cap" width="18" height="18"></i> Programs</a>
+  <a href="#gallery" class="mobile-link"><i data-lucide="image" width="18" height="18"></i> Gallery</a>
+  <a href="#testimonials" class="mobile-link"><i data-lucide="star" width="18" height="18"></i> Testimonials</a>
+  <a href="#contact" class="mobile-link"><i data-lucide="mail" width="18" height="18"></i> Contact</a>
+</nav>
+
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="section-label">
+          <i data-lucide="music-2" width="13" height="13"></i>
+          Orchestrating Excellence Since 2015
+        </div>
+        <h1>Expert Music <span class="gold">Solutions</span> for You and Yours</h1>
+        <p>Premium keyboard training, instrument services, and music education for children, teens, and adults in Lagos — and beyond.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-gold">
+            Get Started <i data-lucide="arrow-right" width="16" height="16"></i>
+          </a>
+          <a href="#programs" class="btn btn-outline">
+            <i data-lucide="play-circle" width="16" height="16"></i> View Programs
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">200+</div>
+            <div class="stat-label">Students Trained</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Recitals Hosted</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-img-wrap">
+          <img src="/images/musical instruments 2.jpg"
+               onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuD6TaxCDBo4e8WarH0RnSrM9fuoAuV2V77RFFNa2SelGPL39X7z1g0jPPjtxGVcziBnV1wOE5TcPdMAQT5UGX3xyzmjjdkyZOb1jpZtvwL_Oo_vitzzaqx7j7vfbpJRFWLoDrsAM5RsufhL1URjuZA5DAD2puQuDvqhAUFVK2wSI3CfYKAOCJJtGyyQPv0Xgbw98lDRvukGg0cM7u9dxppPmSonrjEwDJdwAfXwgFjQXeMH43HGwDucScP__wJEz6n6t-SM2w90UTg'"
+               alt="Grand Piano" />
+          <div class="hero-badge glass">
+            <div class="stars">
+              <i data-lucide="star" width="14" height="14" style="fill:currentColor"></i>
+              <i data-lucide="star" width="14" height="14" style="fill:currentColor"></i>
+              <i data-lucide="star" width="14" height="14" style="fill:currentColor"></i>
+              <i data-lucide="star" width="14" height="14" style="fill:currentColor"></i>
+              <i data-lucide="star" width="14" height="14" style="fill:currentColor"></i>
+            </div>
+            <p>500+ Graduated Students</p>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <div class="logo">
-                    <div class="logo-icon" style="width:40px; height:40px; font-size:1.2rem;">
-                        <img src="/images/logo.png" alt="TY Music Empire Logo" style="width:100%; height:100%; object-fit:contain;">
-                    </div>
-                    <span style="font-size: 1.2rem;">TY Music Empire</span>
-                </div>
-                <p style="margin-top: 1rem; opacity: 0.8;">Nurturing musical excellence in every student, one note at a time.</p>
-                <div class="social-links">
-                <a href="https://facebook.com/" aria-label="Facebook" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7h-2.4V12h2.4V9.8c0-2.4 1.4-3.7 3.6-3.7 1 0 2 .17 2 .17v2.2h-1.2c-1.2 0-1.6.75-1.6 1.5V12h2.7l-.43 2.9H13.2v7A10 10 0 0022 12z"/></svg>
-                </a>
-                <a href="https://instagram.com/" aria-label="Instagram" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm10 2H7a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm-5 3a5 5 0 110 10 5 5 0 010-10zm0 2.2a2.8 2.8 0 100 5.6 2.8 2.8 0 000-5.6zM17.8 6.2a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg>
-                </a>
-                <a href="https://x.com/" aria-label="X (Twitter)" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.36 2H21l-8.14 9.31L21.85 22H18.2l-6.63-7.79L7.76 22H4.11l8.63-9.87L3.15 2h3.66l6.02 7.06L17.36 2z"/></svg>
-                </a>
-                <a href="https://youtube.com/" aria-label="YouTube" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.6 3.5 12 3.5 12 3.5s-7.6 0-9.4.6A3 3 0 00.5 6.2 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.8 3 3 0 002.1 2.1c1.8.6 9.4.6 9.4.6s7.6 0 9.4-.6a3 3 0 002.1-2.1A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
-                </a>
-            </div>
-            </div>
-            
-            <div class="footer-section">
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#founder">Founder</a></li>
-                    <li><a href="#programs">Programs</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
 
-            <div class="footer-section">
-                <h3>Programs</h3>
-                <ul>
-                    <li><a href="#">Private Lessons</a></li>
-                    <li><a href="#">Group Classes</a></li>
-                    <li><a href="#">Online Recitals</a></li>
-                </ul>
-            </div>
+<!-- ══════════════════════════════════
+     SERVICES
+══════════════════════════════════ -->
+<section id="services">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:3.5rem;">
+      <div class="section-label" style="justify-content:center; display:inline-flex;">
+        <i data-lucide="layers" width="13" height="13"></i>
+        What We Offer
+      </div>
+      <h2 class="section-title">Your Trusted Partner in <span class="accent">Music Solutions</span></h2>
+      <div class="title-bar center"></div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i data-lucide="shopping-bag" width="24" height="24"></i></div>
+        <h3>Sales of Musical Instruments</h3>
+        <p>High-quality instruments available for purchase — keyboards, guitars, drums and more sourced from trusted suppliers.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i data-lucide="piano" width="24" height="24"></i></div>
+        <h3>Keyboard Rentals</h3>
+        <p>Rent professional keyboards for any event, performance, or practice session at affordable rates.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i data-lucide="wrench" width="24" height="24"></i></div>
+        <h3>Repair of Music Instruments</h3>
+        <p>Expert servicing and repair for all types of instruments by experienced technicians. Fast turnaround guaranteed.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i data-lucide="graduation-cap" width="24" height="24"></i></div>
+        <h3>Music Training</h3>
+        <p>Learn to play from basics to advanced levels with structured, curriculum-driven lessons for all age groups.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i data-lucide="file-text" width="24" height="24"></i></div>
+        <h3>Professional Music Exams Prep</h3>
+        <p>Get ready for music exams like ABRSM and Trinity with focused exam preparation classes and mock assessments.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i data-lucide="users" width="24" height="24"></i></div>
+        <h3>Choir Trainings</h3>
+        <p>Build and train effective church choirs and vocal ensembles with expert choral direction and arrangement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     ABOUT
+══════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <img src="/images/musical instruments 3.png"
+             onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuDyr-WW1do5LqsSbbH3La8EBekSX8t7xHNaqjlflzDlxf1EPnjqwix7idLgf9XGrbaTE7M0l7qjCUqWwUeaIEK3xbUFlMibHj0_taVG-GYF8GZxIY2aEM88zxREPH9Oh86e3UDU97HgsuSzA1PyL6jvc-WkPGd1tnTmL_gXtT6RuZMBhkBCRkI18i6veLfPvnKqfLhC3Oqqx0k1ddXkjlJKwW5npJxHveC-CDdl9n8YRN0D1rB6DzU_qXOJpFApSBSCtBO-d4sxGSU'"
+             alt="Musical instruments" />
+        <div class="about-img-badge glass">
+          <div class="num">2015</div>
+          <div class="lbl">Est. Year</div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2025 TY Music Empire. All rights reserved.</p>
+      </div>
+
+      <div class="about-text">
+        <div class="section-label">
+          <i data-lucide="info" width="13" height="13"></i> About TY Music Empire
         </div>
-    </footer>
+        <h2 class="section-title">Where Musical <span class="accent">Excellence</span> Begins</h2>
+        <div class="title-bar"></div>
+        <p>TY Music Empire is a premium music education brand dedicated to nurturing musical excellence in children, teens, and adults. We offer structured keyboard and music training through private and small-group classes, both online and in-person.</p>
+        <p>Our approach combines solid music foundations, disciplined practice, creativity, and confidence-building — helping students grow musically and personally.</p>
 
-    <script>
-        // Theme Toggle
-        const themeToggle = document.getElementById('themeToggle');
-        const body = document.body;
-        
-        themeToggle.addEventListener('click', () => {
-            if (body.classList.contains('light-mode')) {
-                body.classList.replace('light-mode', 'dark-mode');
-                themeToggle.innerText = '☀️';
-            } else {
-                body.classList.replace('dark-mode', 'light-mode');
-                themeToggle.innerText = '🌙';
-            }
-        });
+        <div class="values-list">
+          <div class="value-item">
+            <div class="vi"><i data-lucide="target" width="20" height="20"></i></div>
+            <div>
+              <strong>Structured Learning</strong>
+              <span>Progressive curriculum designed for steady, measurable growth</span>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="vi"><i data-lucide="shield" width="20" height="20"></i></div>
+            <div>
+              <strong>Confidence Building</strong>
+              <span>Regular performances and a genuinely supportive environment</span>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="vi"><i data-lucide="trending-up" width="20" height="20"></i></div>
+            <div>
+              <strong>Personal Growth</strong>
+              <span>Developing both musical skills and real-life character</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Mobile Navigation
-        const mobileToggle = document.getElementById('mobileToggle');
-        const navLinks = document.getElementById('navLinks');
-        
-        mobileToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            mobileToggle.innerText = navLinks.classList.contains('active') ? '✕' : '☰';
-        });
 
-        // Close mobile menu when a link is clicked
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                mobileToggle.innerText = '☰';
-            });
-        });
+<!-- ══════════════════════════════════
+     FOUNDER
+══════════════════════════════════ -->
+<section id="founder">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:3.5rem;">
+      <div class="section-label" style="justify-content:center; display:inline-flex;">
+        <i data-lucide="user-check" width="13" height="13"></i>
+        Meet the Maestro
+      </div>
+      <h2 class="section-title">Our <span class="accent">Founder</span></h2>
+      <div class="title-bar center"></div>
+    </div>
 
-        // Navbar Scroll Effect
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
+    <div class="founder-grid">
+      <div class="founder-img-sticky">
+        <div class="founder-img"></div>
+        <div class="founder-quote-card">
+          <div class="q-icon">&ldquo;</div>
+          <p>Music education is not just about teaching notes and rhythms — it's about unlocking potential and building confidence that lasts a lifetime.</p>
+        </div>
+      </div>
 
-        // Generate Stars for Hero Section
-        const starsContainer = document.getElementById('starsContainer');
-        const starCount = 50;
-        
-        for (let i = 0; i < starCount; i++) {
-            const star = document.createElement('div');
-            star.classList.add('star');
-            star.style.left = `${Math.random() * 100}%`;
-            star.style.top = `${Math.random() * 100}%`;
-            star.style.animationDelay = `${Math.random() * 3}s`;
-            starsContainer.appendChild(star);
-        }
+      <div class="founder-info">
+        <div class="section-label">
+          <i data-lucide="award" width="13" height="13"></i> Founder &amp; Lead Instructor
+        </div>
+        <h2>Toyin Oluwakoya</h2>
+        <p class="founder-title">Founder &amp; Lead Instructor — TY Music Empire</p>
 
-        // Generate Piano Keys Background
-        const keysContainer = document.getElementById('pianoKeys');
-        const keyCount = 30;
-        
-        for (let i = 0; i < keyCount; i++) {
-            const whiteKey = document.createElement('div');
-            whiteKey.classList.add('key', 'white');
-            keysContainer.appendChild(whiteKey);
-            
-            if (i % 7 !== 2 && i % 7 !== 6) { 
-                const blackKey = document.createElement('div');
-                blackKey.classList.add('key', 'black');
-                keysContainer.appendChild(blackKey);
-            }
-        }
+        <div class="founder-bio">
+          <p>With over a decade of experience in music education, Toyin Oluwakoya founded TY Music Empire with a vision to make quality music education accessible to every aspiring musician in Nigeria and beyond.</p>
+          <p>A classically trained pianist and certified music educator, he has dedicated his career to developing innovative teaching methods that make learning music both enjoyable and effective. His passion for nurturing young talent has transformed hundreds of students from complete beginners into confident performers.</p>
+          <p>Under his leadership, TY Music Empire has become known for its structured curriculum, personalized approach, and unwavering commitment to excellence. He believes that every student has unique musical potential waiting to be discovered and developed.</p>
+        </div>
 
-        // Gallery Slider Logic
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.gallery-slide');
-        
-        function showSlide(index) {
-            slides.forEach(slide => slide.classList.remove('active'));
-            slides[index].classList.add('active');
-        }
+        <div class="founder-stats">
+          <div class="fstat">
+            <div class="num">10+</div>
+            <div class="lbl">Years Teaching</div>
+          </div>
+          <div class="fstat">
+            <div class="num">200+</div>
+            <div class="lbl">Students Trained</div>
+          </div>
+          <div class="fstat">
+            <div class="num">50+</div>
+            <div class="lbl">Recitals Organized</div>
+          </div>
+        </div>
 
-        function nextSlide() {
-            currentSlide = (currentSlide + 1) % slides.length;
-            showSlide(currentSlide);
-        }
+        <div class="founder-creds">
+          <h4>Qualifications &amp; Certifications</h4>
+          <ul>
+            <li><span class="icon"><i data-lucide="graduation-cap" width="16" height="16"></i></span> Certified Music Educator</li>
+            <li><span class="icon"><i data-lucide="music" width="16" height="16"></i></span> Classical Piano Performance</li>
+            <li><span class="icon"><i data-lucide="heart" width="16" height="16"></i></span> Child Development Specialist</li>
+            <li><span class="icon"><i data-lucide="badge-check" width="16" height="16"></i></span> ABRSM Certified Instructor</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        function prevSlide() {
-            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-            showSlide(currentSlide);
-        }
 
-        // Testimonial Slider Logic
-        let currentTestimonial = 0;
-        const testimonials = document.querySelectorAll('.testimonial');
+<!-- ══════════════════════════════════
+     PROGRAMS
+══════════════════════════════════ -->
+<section id="programs">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:3.5rem;">
+      <div class="section-label" style="justify-content:center; display:inline-flex;">
+        <i data-lucide="book-open" width="13" height="13"></i>
+        Curated Programs
+      </div>
+      <h2 class="section-title">Our <span class="accent">Programs</span></h2>
+      <div class="title-bar center"></div>
+    </div>
 
-        function showTestimonial(index) {
-            testimonials.forEach(t => t.classList.remove('active'));
-            testimonials[index].classList.add('active');
-        }
+    <div class="programs-grid">
+      <!-- Private Lessons -->
+      <div class="prog-card">
+        <div class="prog-icon"><i data-lucide="user" width="26" height="26"></i></div>
+        <h3>Private Lessons</h3>
+        <p>One-on-one personalized instruction tailored to your learning pace and goals.</p>
+        <div class="prog-price">₦40,000 <span>/ week</span></div>
+        <div class="prog-price-2">₦70,000 <span>/ twice weekly</span></div>
+        <ul class="prog-features">
+          <li><span class="chk"><i data-lucide="check" width="14" height="14"></i></span> Personalized attention</li>
+          <li><span class="chk"><i data-lucide="check" width="14" height="14"></i></span> Flexible scheduling</li>
+          <li><span class="chk"><i data-lucide="check" width="14" height="14"></i></span> Custom learning plan</li>
+          <li><span class="chk"><i data-lucide="check" width="14" height="14"></i></span> Rapid progress</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Enroll Now <i data-lucide="arrow-right" width="15" height="15"></i></a>
+      </div>
 
-        function nextTestimonial() {
-            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
-            showTestimonial(currentTestimonial);
-        }
+      <!-- Small Group -->
+      <div class="prog-card featured">
+        <div class="featured-badge">Most Popular</div>
+        <div class="prog-icon"><i data-lucide="users" width="26" height="26"></i></div>
+        <h3>Small Group Classes</h3>
+        <p>Interactive group learning that builds camaraderie and musical skills together.</p>
+        <div class="prog-price">₦25,000 <span>/ month</span></div>
+        <ul class="prog-features">
+          <li><span class="chk"><i data-lucide="check" width="14" height="14"></i></span> Interactive learning</li>
+          <li><span class="chk"><i data-lucide="check" width="14" height="14"></i></span> Peer motivation</li>
+          <li><span class="chk"><i data-lucide="check" width="14" height="14"></i></span> Supportive environment</li>
+          <li><span class="chk"><i data-lucide="check" width="14" height="14"></i></span> Group performances</li>
+        </ul>
+        <a href="#contact" class="btn btn-gold">Enroll Now <i data-lucide="arrow-right" width="15" height="15"></i></a>
+      </div>
 
-        function prevTestimonial() {
-            currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
-            showTestimonial(currentTestimonial);
-        }
+      <!-- Online Recitals -->
+      <div class="prog-card">
+        <div class="prog-icon"><i data-lucide="video" width="26" height="26"></i></div>
+        <h3>Online Recitals</h3>
+        <p>Three recitals per year to showcase progress and build performance confidence.</p>
+        <div class="prog-price" style="color: var(--blue);">Included</div>
+        <ul class="prog-features">
+          <li><span class="chk"><i data-lucide="check" width="14" height="14"></i></span> 3 times per year</li>
+          <li><span class="chk"><i data-lucide="check" width="14" height="14"></i></span> Build confidence</li>
+          <li><span class="chk"><i data-lucide="check" width="14" height="14"></i></span> Track progress</li>
+          <li><span class="chk"><i data-lucide="check" width="14" height="14"></i></span> Family-friendly</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Learn More <i data-lucide="arrow-right" width="15" height="15"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
 
-// Enhanced Form Submission with Privacy Compliance
-const contactForm = document.getElementById('contactForm');
-const submitBtn = document.getElementById('submitBtn');
 
-if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        // Check privacy consent
-        const privacyConsent = contactForm.querySelector('[name="privacy_consent"]');
-        if (!privacyConsent || !privacyConsent.checked) {
-            showNotification('error', 'Please accept the Privacy Policy to continue.');
-            return;
-        }
-        
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span style="display: inline-flex; align-items: center; gap: 0.5rem;">⏳ Sending...</span>';
+<!-- ══════════════════════════════════
+     GALLERY
+══════════════════════════════════ -->
+<section id="gallery">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:3.5rem;">
+      <div class="section-label" style="justify-content:center; display:inline-flex;">
+        <i data-lucide="image" width="13" height="13"></i>
+        The Rhythm of Growth
+      </div>
+      <h2 class="section-title">Student <span class="accent">Moments</span></h2>
+      <div class="title-bar center"></div>
+    </div>
 
-        const formData = new FormData(contactForm);
-        const data = {
-            name: formData.get('name'),
-            email: formData.get('email'),
-            phone: formData.get('phone') || 'Not provided',
-            interest: formData.get('interest'),
-            message: formData.get('message'),
-            _subject: `New Contact from ${formData.get('name')} - ${formData.get('interest')}`,
-            _template: 'table',
-            _captcha: 'false'
-        };
+    <div class="gallery-mosaic">
+      <div class="gal-item">
+        <img src="/images/musical instruments 2.jpg"
+             onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuDyr-WW1do5LqsSbbH3La8EBekSX8t7xHNaqjlflzDlxf1EPnjqwix7idLgf9XGrbaTE7M0l7qjCUqWwUeaIEK3xbUFlMibHj0_taVG-GYF8GZxIY2aEM88zxREPH9Oh86e3UDU97HgsuSzA1PyL6jvc-WkPGd1tnTmL_gXtT6RuZMBhkBCRkI18i6veLfPvnKqfLhC3Oqqx0k1ddXkjlJKwW5npJxHveC-CDdl9n8YRN0D1rB6DzU_qXOJpFApSBSCtBO-d4sxGSU'"
+             alt="Student playing keyboard" />
+        <div class="gal-overlay"><p>Daily Practice Sessions</p></div>
+      </div>
+      <div class="gal-item">
+        <img src="/images/musical instruments 3.png"
+             onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuBxezfeDt6kllAi4E1gSqpp_khC2EGpJMwKHXxKzmRvItp0nZvvEIgamU6ZDNgtMLeen1WKbpR0w65DVkSOMCQIT7gqWUHYcN9zzNuvF8k1a_d6rnva8i0zr_hCz7TjWJEImjXF3c3_v1Lw_Pna1ndSx7VQlyPVMxYrYmgfWWM0N831OcXjyFIL7sduD0nY-DseGQK4fIFZCvmJQo8hj7mB-Xp3TTK3Ahp0dWhv3eCXIK_DTtqjDSRGVA7Uxg4Vkd3xTR6gVmu1jg0'"
+             alt="Musical instruments" />
+        <div class="gal-overlay"><p>Our Instruments</p></div>
+      </div>
+      <div class="gal-item">
+        <img src="/images/musical instruments.jpg"
+             onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuAyeQt0UC8iTRDri0_h98KsYpapArrernMB7MRpm0mvxUbQ4JJeaJTrBxowLOI1512WlGz0ojSEeKf52QeWHum79lWdQ-ogqfqLGjiuybVQLtJLHtYXHUx7k3HUzFPyJ5iSH_qewA6HFoeEiCQ5CGnxGnKVKfaxuIfJn4aqXiTtpb9yoY5U4t1zQ8w5ez7Nkx_MdgP0wSlTvlnAveF9SKDHR8OlYKWGZyphGFXS2HEreOTmfiIUiuCXdId6oI-rcEQUFTBSDLrss_w'"
+             alt="Hands on keys" />
+        <div class="gal-overlay"><p>Guided Practice</p></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAreCmeG5fPEbr7-lPKOCvJ9_HwCtn4D1ZbNhsapTPYUnKKAEHVfESigM5775QRUJf7P4LyJu84hNE873tjfCKbd9mcCLj7AvXiMxIBuLLbtoLNg_v8g4K1TScy5RhG1EZMzAcKS26hM8YCGtE_3SdgmvyHHCdWgcboOeg5yZnLMXVzOGfEQxm5jogCoFlGdK45Z1UUsJ2Z9-CmNOBkF4zhEtGv5WEylnw5y74vbtslbL8qInU3OSjhLfOay8ULs1bnkYnl_gXqQso"
+             alt="Concert hall" />
+        <div class="gal-overlay"><p>Recital Performances</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        try {
-            const response = await fetch('https://formsubmit.co/ajax/tymuzikschool@gmail.com', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify(data)
-            });
 
-            if (response.ok) {
-                showNotification('success', '✓ Message sent successfully! We\'ll respond within 24 hours.');
-                contactForm.reset();
-                
-                // Log successful submission (optional)
-                console.log('Form submitted successfully at', new Date().toISOString());
-            } else {
-                throw new Error('Server responded with error');
-            }
-        } catch (error) {
-            console.error('Form submission error:', error);
-            showNotification('error', '⚠️ Failed to send message. Please email us directly at hello@tymusicempire.com or try again later.');
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '📧 Send Message';
-        }
-    });
-}
+<!-- ══════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:3.5rem;">
+      <div class="section-label" style="justify-content:center; display:inline-flex;">
+        <i data-lucide="message-square" width="13" height="13"></i>
+        Parent Voices
+      </div>
+      <h2 class="section-title">What They <span class="accent">Say</span></h2>
+      <div class="title-bar center"></div>
+    </div>
 
-function showNotification(type, message) {
-    const notification = document.createElement('div');
-    notification.style.cssText = `
-        position: fixed;
-        top: 100px;
-        right: 20px;
-        background: ${type === 'success' ? 'linear-gradient(135deg, #10b981, #059669)' : 'linear-gradient(135deg, #ef4444, #dc2626)'};
-        color: white;
-        padding: 1.5rem 2rem;
-        border-radius: 12px;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-        z-index: 10000;
-        animation: slideInRight 0.4s ease;
-        max-width: 400px;
-        font-weight: 500;
-        border: 2px solid ${type === 'success' ? '#10b981' : '#ef4444'};
-    `;
-    notification.textContent = message;
-    document.body.appendChild(notification);
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="quote-icon"><i data-lucide="quote" width="48" height="48"></i></div>
+        <p class="testi-text">"My daughter's confidence has soared since joining TY Music Empire. The structured approach to keyboard training is exactly what we were looking for. She now performs with absolute joy."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AO</div>
+          <div>
+            <div class="testi-name">Mrs. Adebayo O.</div>
+            <div class="testi-role">Parent of 8-year-old student</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="quote-icon"><i data-lucide="quote" width="48" height="48"></i></div>
+        <p class="testi-text">"Their structured curriculum helped my son pass his grade exams with flying colors. Very professional staff, highly recommended to every parent looking for quality music training."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">CK</div>
+          <div>
+            <div class="testi-name">Chukwudi K.</div>
+            <div class="testi-role">Parent of 12-year-old</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="quote-icon"><i data-lucide="quote" width="48" height="48"></i></div>
+        <p class="testi-text">"Toyin has a magical way of making complex musical concepts simple for kids. My twins look forward to every single lesson. The progress has been remarkable!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">EE</div>
+          <div>
+            <div class="testi-name">Emem E.</div>
+            <div class="testi-role">Parent of Twins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    setTimeout(() => {
-        notification.style.animation = 'slideOutRight 0.4s ease';
-        setTimeout(() => notification.remove(), 400);
-    }, 5000);
-}
-    </script>
 
-   <script type="module">
+<!-- ══════════════════════════════════
+     CONTACT
+══════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:3.5rem;">
+      <div class="section-label" style="justify-content:center; display:inline-flex;">
+        <i data-lucide="send" width="13" height="13"></i>
+        Get In Touch
+      </div>
+      <h2 class="section-title">Start Your <span class="accent">Journey</span></h2>
+      <div class="title-bar center"></div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-form-wrap glass">
+        <h3>Book a Free Assessment</h3>
+        <p>Fill out the form and we'll respond within 24 hours.</p>
+
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="field">
+              <label>Full Name *</label>
+              <input type="text" name="name" placeholder="Your full name" required />
+            </div>
+            <div class="field">
+              <label>Email Address *</label>
+              <input type="email" name="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="field">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="+234 xxx xxx xxxx" />
+          </div>
+          <div class="field">
+            <label>Program Interest *</label>
+            <select name="interest" required>
+              <option value="">Select a program...</option>
+              <option value="Private Lessons">Private Lessons</option>
+              <option value="Group Classes">Small Group Classes</option>
+              <option value="Online Recitals">Online Recitals</option>
+              <option value="Instrument Sales">Instrument Sales</option>
+              <option value="Keyboard Rentals">Keyboard Rentals</option>
+              <option value="Instrument Repair">Instrument Repair</option>
+              <option value="Choir Training">Choir Training</option>
+              <option value="Exam Prep">Music Exam Prep (ABRSM/Trinity)</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Message *</label>
+            <textarea name="message" placeholder="Tell us about your musical goals..." required></textarea>
+          </div>
+
+          <div class="consent-row">
+            <input type="checkbox" name="privacy_consent" id="privacyConsent" required />
+            <label for="privacyConsent">
+              I agree to the <a href="#" onclick="openModal('privacyModal'); return false;">Privacy Policy</a>
+              and <a href="#" onclick="openModal('termsModal'); return false;">Terms of Service</a>.
+              My data will never be shared with third parties. *
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-gold form-btn" id="submitBtn">
+            <i data-lucide="send" width="17" height="17"></i>
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <div class="contact-info">
+        <h3>Reach Out to Us</h3>
+        <p>We'd love to hear from you. Here's how to find us.</p>
+
+        <div class="contact-items">
+          <div class="c-item">
+            <div class="c-icon"><i data-lucide="map-pin" width="20" height="20"></i></div>
+            <div>
+              <h4>Location</h4>
+              <p>Lagos, Nigeria</p>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="c-icon"><i data-lucide="phone" width="20" height="20"></i></div>
+            <div>
+              <h4>Phone</h4>
+              <p>+234 903 595 7764</p>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="c-icon"><i data-lucide="mail" width="20" height="20"></i></div>
+            <div>
+              <h4>Email</h4>
+              <p>tymuzikschool@gmail.com</p>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="c-icon"><i data-lucide="building-2" width="20" height="20"></i></div>
+            <div>
+              <h4>Registered Business</h4>
+              <p>Founded 2015 · Music Education Services · Lagos, Nigeria</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="https://facebook.com/ToyinOluwakoya" target="_blank" rel="noopener" class="soc-btn" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.9v-7h-2.4V12h2.4V9.8c0-2.4 1.4-3.7 3.6-3.7 1 0 2 .17 2 .17v2.2h-1.2c-1.2 0-1.6.75-1.6 1.5V12h2.7l-.43 2.9H13.2v7A10 10 0 0022 12z"/></svg>
+          </a>
+          <a href="https://instagram.com/ty_musicempire" target="_blank" rel="noopener" class="soc-btn" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm10 2H7a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm-5 3a5 5 0 110 10 5 5 0 010-10zm0 2.2a2.8 2.8 0 100 5.6 2.8 2.8 0 000-5.6zM17.8 6.2a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg>
+          </a>
+          <a href="https://x.com/" target="_blank" rel="noopener" class="soc-btn" aria-label="X (Twitter)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.36 2H21l-8.14 9.31L21.85 22H18.2l-6.63-7.79L7.76 22H4.11l8.63-9.87L3.15 2h3.66l6.02 7.06L17.36 2z"/></svg>
+          </a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" class="soc-btn" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.6 3.5 12 3.5 12 3.5s-7.6 0-9.4.6A3 3 0 00.5 6.2 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.8 3 3 0 002.1 2.1c1.8.6 9.4.6 9.4.6s7.6 0 9.4-.6a3 3 0 002.1-2.1A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo" style="margin-bottom:0.5rem; display:inline-flex;">
+          <img src="images/logo.png" alt="TY Music Empire" onerror="this.style.display='none'" />
+          TY Music Empire
+        </a>
+        <p>Empowering the next generation of musical geniuses through focused keyboard education and comprehensive music services since 2015.</p>
+        <div class="soc-row">
+          <a href="https://facebook.com/ToyinOluwakoya" target="_blank" rel="noopener" class="soc-btn" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.9v-7h-2.4V12h2.4V9.8c0-2.4 1.4-3.7 3.6-3.7 1 0 2 .17 2 .17v2.2h-1.2c-1.2 0-1.6.75-1.6 1.5V12h2.7l-.43 2.9H13.2v7A10 10 0 0022 12z"/></svg>
+          </a>
+          <a href="https://instagram.com/ty_musicempire" target="_blank" rel="noopener" class="soc-btn" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm10 2H7a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm-5 3a5 5 0 110 10 5 5 0 010-10zm0 2.2a2.8 2.8 0 100 5.6 2.8 2.8 0 000-5.6zM17.8 6.2a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg>
+          </a>
+          <a href="https://x.com/" target="_blank" rel="noopener" class="soc-btn" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.36 2H21l-8.14 9.31L21.85 22H18.2l-6.63-7.79L7.76 22H4.11l8.63-9.87L3.15 2h3.66l6.02 7.06L17.36 2z"/></svg>
+          </a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" class="soc-btn" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.6 3.5 12 3.5 12 3.5s-7.6 0-9.4.6A3 3 0 00.5 6.2 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.8 3 3 0 002.1 2.1c1.8.6 9.4.6 9.4.6s7.6 0 9.4-.6a3 3 0 002.1-2.1A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#founder">Founder</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#programs">Private Lessons</a></li>
+          <li><a href="#programs">Group Classes</a></li>
+          <li><a href="#programs">Online Recitals</a></li>
+          <li><a href="#services">Exam Prep</a></li>
+          <li><a href="#services">Choir Training</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#" onclick="openModal('privacyModal'); return false;">Privacy Policy</a></li>
+          <li><a href="#" onclick="openModal('termsModal'); return false;">Terms of Service</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+        <div style="margin-top:1.5rem;">
+          <p style="font-size:0.82rem; color:var(--muted); line-height:1.6; margin:0;">
+            Lagos, Nigeria<br>
+            tymuzikschool@gmail.com<br>
+            +234 903 595 7764
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 TY Music Empire. All rights reserved.</p>
+      <p>Founded 2015 · Lagos, Nigeria · Music Education Services</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════
+     PRIVACY POLICY MODAL
+══════════════════════════════════ -->
+<div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="privacyTitle">Privacy Policy</h2>
+      <button class="modal-close" onclick="closeModal('privacyModal')" aria-label="Close">
+        <i data-lucide="x" width="16" height="16"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-date">Last Updated: January 15, 2025</p>
+
+      <h3>1. Introduction</h3>
+      <p>TY Music Empire ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website tymusicempire.com.ng and use our services.</p>
+
+      <h3>2. Information We Collect</h3>
+      <p>We collect information that you provide directly to us, including:</p>
+      <ul>
+        <li>Contact Information: Name, email address, phone number</li>
+        <li>Inquiry Details: Program interest, messages, questions</li>
+        <li>Technical Information: IP address, browser type, device information</li>
+      </ul>
+
+      <h3>3. How We Use Your Information</h3>
+      <p>We use the information we collect to:</p>
+      <ul>
+        <li>Respond to your inquiries and provide requested information</li>
+        <li>Process enrollment applications</li>
+        <li>Send important updates about our programs and services</li>
+        <li>Improve our website and services</li>
+        <li>Comply with legal obligations</li>
+      </ul>
+
+      <h3>4. Data Storage and Security</h3>
+      <p>Your information is stored securely using industry-standard encryption and security measures. We use Firebase (Google Cloud Platform) for data storage, which complies with international security standards. We retain your information only as long as necessary to fulfill the purposes outlined in this policy.</p>
+
+      <h3>5. Information Sharing</h3>
+      <p>We do NOT sell, trade, or rent your personal information to third parties. We may share your information only in the following circumstances:</p>
+      <ul>
+        <li>With your explicit consent</li>
+        <li>To comply with legal obligations or court orders</li>
+        <li>With service providers who assist in operating our website (under strict confidentiality)</li>
+      </ul>
+
+      <h3>6. Your Rights</h3>
+      <p>Under Nigerian data protection laws, you have the right to:</p>
+      <ul>
+        <li>Access your personal data</li>
+        <li>Correct inaccurate information</li>
+        <li>Request deletion of your data</li>
+        <li>Withdraw consent for data processing</li>
+        <li>Object to certain processing activities</li>
+      </ul>
+
+      <h3>7. Cookies and Tracking</h3>
+      <p>Our website uses minimal cookies for essential functionality only. We do not use advertising cookies or third-party tracking technologies.</p>
+
+      <h3>8. Children's Privacy</h3>
+      <p>While we provide music education services to children, we collect personal information only from parents or legal guardians. We do not knowingly collect data directly from children under 13 without parental consent.</p>
+
+      <h3>9. Changes to This Policy</h3>
+      <p>We may update this Privacy Policy periodically. We will notify you of any material changes by posting the new policy on this page with an updated "Last Updated" date.</p>
+
+      <h3>10. Contact Us</h3>
+      <p>If you have questions about this Privacy Policy or wish to exercise your data rights, please contact us at tymuzikschool@gmail.com or call +234 903 595 7764.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     TERMS OF SERVICE MODAL
+══════════════════════════════════ -->
+<div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="termsTitle">Terms of Service</h2>
+      <button class="modal-close" onclick="closeModal('termsModal')" aria-label="Close">
+        <i data-lucide="x" width="16" height="16"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-date">Last Updated: January 15, 2025</p>
+
+      <h3>1. Acceptance of Terms</h3>
+      <p>By accessing and using the TY Music Empire website (tymusicempire.com.ng) and services, you agree to be bound by these Terms of Service.</p>
+
+      <h3>2. Services Description</h3>
+      <p>TY Music Empire provides music education services, including:</p>
+      <ul>
+        <li>Private keyboard and piano lessons</li>
+        <li>Small group music classes</li>
+        <li>Online recitals and performances</li>
+        <li>Music theory and practical training</li>
+        <li>Instrument sales, rentals, and repairs</li>
+        <li>Choir training and exam preparation</li>
+      </ul>
+
+      <h3>3. Enrollment and Registration</h3>
+      <p>To enroll in our programs, you must provide accurate and complete information, be at least 18 years old or have parental/guardian consent, and comply with attendance and participation requirements.</p>
+
+      <h3>4. Payment Terms</h3>
+      <ul>
+        <li>All fees must be paid in advance as specified for each program</li>
+        <li>Prices are listed in Nigerian Naira (₦)</li>
+        <li>Payment plans may be arranged upon request</li>
+        <li>Refunds are subject to our cancellation policy</li>
+      </ul>
+
+      <h3>5. Cancellation and Refund Policy</h3>
+      <ul>
+        <li>Cancellations made 7+ days before the start date: Full refund</li>
+        <li>Cancellations made 3–6 days before: 50% refund</li>
+        <li>Cancellations within 48 hours: No refund</li>
+        <li>Missed lessons without prior notice: No refund or rescheduling</li>
+      </ul>
+
+      <h3>6. User Conduct</h3>
+      <p>You agree to treat instructors and other students with respect, attend scheduled lessons on time, practice regularly as recommended, and not disrupt classes or online sessions.</p>
+
+      <h3>7. Intellectual Property</h3>
+      <p>All content on this website, including logos, text, images, curriculum materials, and recordings, are the property of TY Music Empire and protected by copyright laws.</p>
+
+      <h3>8. Limitation of Liability</h3>
+      <p>TY Music Empire is not liable for technical issues affecting online lessons, lost or damaged personal property, or results/progress which vary by individual effort.</p>
+
+      <h3>9. Governing Law</h3>
+      <p>These Terms of Service are governed by the laws of the Federal Republic of Nigeria. Any disputes shall be resolved in the courts of Lagos State, Nigeria.</p>
+
+      <h3>10. Contact Information</h3>
+      <p>For questions about these terms, contact us at tymuzikschool@gmail.com or call +234 903 595 7764.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     FIREBASE & SCRIPTS
+══════════════════════════════════ -->
+<script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
   import { getDatabase, ref, onValue } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
 
@@ -1655,243 +1602,217 @@ function showNotification(type, message) {
   };
 
   const app = initializeApp(firebaseConfig);
-  const database = getDatabase(app);
+  const db = getDatabase(app);
 
-  // ============================================
-  // LOAD HERO SECTION
-  // ============================================
-  const heroRef = ref(database, 'content/hero');
-  onValue(heroRef, (snapshot) => {
-    try {
-      const data = snapshot.val();
-      if (data) {
-        const heroH1 = document.querySelector('.hero h1');
-        const heroP = document.querySelector('.hero p');
-        
-        if (heroH1 && data.headline) {
-          // Split headline to preserve highlight styling
-          const parts = data.headline.split('for');
-          if (parts.length >= 2) {
-            heroH1.innerHTML = `${parts[0]}for <span class="highlight">${parts.slice(1).join('for')}</span>`;
-          } else {
-            heroH1.innerHTML = data.headline;
-          }
-        }
-        
-        if (heroP && data.subheadline) {
-          heroP.textContent = data.subheadline;
-        }
-        
-        console.log('✓ Hero section updated');
-      }
-    } catch (error) {
-      console.error('Error updating hero section:', error);
+  // Hero
+  onValue(ref(db, 'content/hero'), snap => {
+    const d = snap.val(); if (!d) return;
+    const h1 = document.querySelector('#hero h1');
+    const p  = document.querySelector('#hero .hero-content > p');
+    if (h1 && d.headline) {
+      const parts = d.headline.split('for');
+      h1.innerHTML = parts.length >= 2
+        ? `${parts[0]}for <span class="gold">${parts.slice(1).join('for')}</span>`
+        : d.headline;
+    }
+    if (p && d.subheadline) p.textContent = d.subheadline;
+  });
+
+  // About
+  onValue(ref(db, 'content/about'), snap => {
+    const d = snap.val(); if (!d) return;
+    const h3 = document.querySelector('.about-text .section-title');
+    const ps  = document.querySelectorAll('.about-text > p');
+    const vis = document.querySelectorAll('.value-item');
+    if (h3 && d.title) h3.innerHTML = d.title;
+    if (ps[0] && d.para1) ps[0].textContent = d.para1;
+    if (ps[1] && d.para2) ps[1].textContent = d.para2;
+    if (vis[0] && d.value1Title) {
+      vis[0].querySelector('strong').textContent = d.value1Title;
+      vis[0].querySelector('span').textContent = d.value1Desc;
+    }
+    if (vis[1] && d.value2Title) {
+      vis[1].querySelector('strong').textContent = d.value2Title;
+      vis[1].querySelector('span').textContent = d.value2Desc;
+    }
+    if (vis[2] && d.value3Title) {
+      vis[2].querySelector('strong').textContent = d.value3Title;
+      vis[2].querySelector('span').textContent = d.value3Desc;
     }
   });
 
-  // ============================================
-  // LOAD ABOUT SECTION
-  // ============================================
-  const aboutRef = ref(database, 'content/about');
-  onValue(aboutRef, (snapshot) => {
-    try {
-      const data = snapshot.val();
-      if (data) {
-        // Update about title
-        const aboutTitle = document.querySelector('.about-text h3');
-        if (aboutTitle && data.title) {
-          aboutTitle.textContent = data.title;
-        }
-        
-        // Update paragraphs
-        const paragraphs = document.querySelectorAll('.about-text > p');
-        if (paragraphs[0] && data.para1) paragraphs[0].textContent = data.para1;
-        if (paragraphs[1] && data.para2) paragraphs[1].textContent = data.para2;
-        
-        // Update value items
-        const valueItems = document.querySelectorAll('.value-item');
-        if (valueItems[0] && data.value1Title && data.value1Desc) {
-          valueItems[0].querySelector('strong').textContent = data.value1Title;
-          valueItems[0].querySelector('p').textContent = data.value1Desc;
-        }
-        if (valueItems[1] && data.value2Title && data.value2Desc) {
-          valueItems[1].querySelector('strong').textContent = data.value2Title;
-          valueItems[1].querySelector('p').textContent = data.value2Desc;
-        }
-        if (valueItems[2] && data.value3Title && data.value3Desc) {
-          valueItems[2].querySelector('strong').textContent = data.value3Title;
-          valueItems[2].querySelector('p').textContent = data.value3Desc;
-        }
-        
-        console.log('✓ About section updated');
+  // Programs
+  onValue(ref(db, 'content/programs'), snap => {
+    const d = snap.val(); if (!d) return;
+    const cards = document.querySelectorAll('.prog-card');
+    [d.program1, d.program2, d.program3].forEach((prog, i) => {
+      if (!prog || !cards[i]) return;
+      if (prog.title) cards[i].querySelector('h3').textContent = prog.title;
+      if (prog.description) cards[i].querySelector('p').textContent = prog.description;
+      const prices = cards[i].querySelectorAll('.prog-price');
+      if (prog.price1 && prices[0]) prices[0].innerHTML = prog.price1;
+      if (prog.price2 && prices[1]) prices[1].innerHTML = prog.price2;
+      if (prog.price && prices[0]) prices[0].innerHTML = prog.price;
+      if (prog.features?.length) {
+        cards[i].querySelector('.prog-features').innerHTML =
+          prog.features.map(f => `<li><span class="chk"><i data-lucide="check" width="14" height="14"></i></span>${f}</li>`).join('');
+        lucide.createIcons();
       }
-    } catch (error) {
-      console.error('Error updating about section:', error);
-    }
+    });
   });
 
-  // ============================================
-  // LOAD PROGRAMS SECTION
-  // ============================================
-  const programsRef = ref(database, 'content/programs');
-  onValue(programsRef, (snapshot) => {
-    try {
-      const data = snapshot.val();
-      if (data) {
-        const programCards = document.querySelectorAll('.program-card');
-        
-        // Program 1 - Private Lessons
-        if (programCards[0] && data.program1) {
-          const prog1 = data.program1;
-          if (prog1.title) programCards[0].querySelector('h3').textContent = prog1.title;
-          if (prog1.description) programCards[0].querySelector('p').textContent = prog1.description;
-          
-          const prices = programCards[0].querySelectorAll('.price');
-          if (prog1.price1 && prices[0]) prices[0].textContent = prog1.price1;
-          if (prog1.price2 && prices[1]) prices[1].textContent = prog1.price2;
-          
-          if (prog1.features && prog1.features.length > 0) {
-            const ul = programCards[0].querySelector('ul');
-            ul.innerHTML = prog1.features.map(f => `<li>${f}</li>`).join('');
-          }
-        }
-        
-        // Program 2 - Group Classes
-        if (programCards[1] && data.program2) {
-          const prog2 = data.program2;
-          if (prog2.title) programCards[1].querySelector('h3').textContent = prog2.title;
-          if (prog2.description) programCards[1].querySelector('p').textContent = prog2.description;
-          if (prog2.price) programCards[1].querySelector('.price').textContent = prog2.price;
-          
-          if (prog2.features && prog2.features.length > 0) {
-            const ul = programCards[1].querySelector('ul');
-            ul.innerHTML = prog2.features.map(f => `<li>${f}</li>`).join('');
-          }
-        }
-        
-        // Program 3 - Online Recitals
-        if (programCards[2] && data.program3) {
-          const prog3 = data.program3;
-          if (prog3.title) programCards[2].querySelector('h3').textContent = prog3.title;
-          if (prog3.description) programCards[2].querySelector('p').textContent = prog3.description;
-          if (prog3.price) programCards[2].querySelector('.price').textContent = prog3.price;
-          
-          if (prog3.features && prog3.features.length > 0) {
-            const ul = programCards[2].querySelector('ul');
-            ul.innerHTML = prog3.features.map(f => `<li>${f}</li>`).join('');
-          }
-        }
-        
-        console.log('✓ Programs section updated');
-      }
-    } catch (error) {
-      console.error('Error updating programs section:', error);
-    }
+  // Contact
+  onValue(ref(db, 'content/contact'), snap => {
+    const d = snap.val(); if (!d) return;
+    const items = document.querySelectorAll('.c-item');
+    if (items[0] && d.location) items[0].querySelector('p').textContent = d.location;
+    if (items[1] && d.phone)    items[1].querySelector('p').textContent = d.phone;
+    if (items[2] && d.email)    items[2].querySelector('p').textContent = d.email;
   });
 
-  // ============================================
-  // LOAD GALLERY SECTION
-  // ============================================
-  const galleryRef = ref(database, 'content/gallery');
-  onValue(galleryRef, (snapshot) => {
-    try {
-      const data = snapshot.val();
-      if (data && data.images && data.images.length > 0) {
-        const galleryContainer = document.querySelector('.gallery-container');
-        
-        // Clear existing slides
-        galleryContainer.innerHTML = '';
-        
-        // Add new slides from Firebase
-        data.images.forEach((imageUrl, index) => {
-          const slide = document.createElement('div');
-          slide.className = 'gallery-slide' + (index === 0 ? ' active' : '');
-          slide.innerHTML = `<img src="${imageUrl}" alt="Gallery image ${index + 1}">`;
-          galleryContainer.appendChild(slide);
-        });
-        
-        // Reset slide counter
-        window.currentSlide = 0;
-        
-        console.log('✓ Gallery section updated with', data.images.length, 'images');
-      }
-    } catch (error) {
-      console.error('Error updating gallery section:', error);
-    }
-  });
-
-  // ============================================
-  // LOAD TESTIMONIALS SECTION
-  // ============================================
-  const testimonialsRef = ref(database, 'content/testimonials');
-  onValue(testimonialsRef, (snapshot) => {
-    try {
-      const data = snapshot.val();
-      if (data && data.testimonials && data.testimonials.length > 0) {
-        const container = document.querySelector('.testimonials-container');
-        const controlsHTML = container.querySelector('.testimonial-controls').outerHTML;
-        
-        // Clear existing testimonials but keep controls
-        container.innerHTML = '';
-        
-        // Add new testimonials from Firebase
-        data.testimonials.forEach((testimonial, index) => {
-          const div = document.createElement('div');
-          div.className = 'testimonial' + (index === 0 ? ' active' : '');
-          div.innerHTML = `
-            <p class="testimonial-text">"${testimonial.text}"</p>
-            <div class="testimonial-author">${testimonial.author}</div>
-            <div class="testimonial-role">${testimonial.role}</div>
-          `;
-          container.appendChild(div);
-        });
-        
-        // Re-add controls
-        container.insertAdjacentHTML('beforeend', controlsHTML);
-        
-        // Reset testimonial counter
-        window.currentTestimonial = 0;
-        
-        console.log('✓ Testimonials section updated with', data.testimonials.length, 'testimonials');
-      }
-    } catch (error) {
-      console.error('Error updating testimonials section:', error);
-    }
-  });
-
-  // ============================================
-  // LOAD CONTACT SECTION
-  // ============================================
-  const contactRef = ref(database, 'content/contact');
-  onValue(contactRef, (snapshot) => {
-    try {
-      const data = snapshot.val();
-      if (data) {
-        const contactItems = document.querySelectorAll('.contact-item');
-        
-        // Update location
-        if (contactItems[0] && data.location) {
-          contactItems[0].querySelector('p').textContent = data.location;
-        }
-        
-        // Update phone
-        if (contactItems[1] && data.phone) {
-          contactItems[1].querySelector('p').textContent = data.phone;
-        }
-        
-        // Update email
-        if (contactItems[2] && data.email) {
-          contactItems[2].querySelector('p').textContent = data.email;
-        }
-        
-        console.log('✓ Contact section updated');
-      }
-    } catch (error) {
-      console.error('Error updating contact section:', error);
-    }
-  });
-
-  console.log('🔥 Firebase content sync active');
+  console.log('Firebase content sync active');
 </script>
+
+<script>
+  // ── LUCIDE ICONS INIT ──
+  lucide.createIcons();
+
+  // ── NAVBAR SCROLL ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+    // Active nav link highlighting
+    const sections = document.querySelectorAll('section[id]');
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // ── MOBILE NAV ──
+  const hamburger    = document.getElementById('hamburger');
+  const mobileNav    = document.getElementById('mobileNav');
+  const mobileOverlay = document.getElementById('mobileOverlay');
+
+  function openMobileNav() {
+    mobileNav.classList.add('open');
+    mobileOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileNav() {
+    mobileNav.classList.remove('open');
+    mobileOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  hamburger.addEventListener('click', () => {
+    mobileNav.classList.contains('open') ? closeMobileNav() : openMobileNav();
+  });
+  mobileOverlay.addEventListener('click', closeMobileNav);
+  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMobileNav));
+
+  // ── THEME TOGGLE ──
+  const themeBtn = document.getElementById('themeBtn');
+  let isDark = true;
+  themeBtn.addEventListener('click', () => {
+    isDark = !isDark;
+    document.body.classList.toggle('light', !isDark);
+    themeBtn.innerHTML = isDark
+      ? '<i data-lucide="moon" width="16" height="16"></i>'
+      : '<i data-lucide="sun" width="16" height="16"></i>';
+    lucide.createIcons();
+  });
+
+  // ── MODALS ──
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  // Close on backdrop click
+  document.querySelectorAll('.modal-backdrop').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+  });
+  // Close on Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m.id));
+      closeMobileNav();
+    }
+  });
+  // Expose globally for inline onclick
+  window.openModal = openModal;
+  window.closeModal = closeModal;
+
+  // ── CONTACT FORM ──
+  const form      = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function showToast(type, msg) {
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle' : 'alert-circle'}" width="18" height="18"></i><span>${msg}</span>`;
+    document.body.appendChild(t);
+    lucide.createIcons({ nodes: [t] });
+    setTimeout(() => t.remove(), 5000);
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const consent = form.querySelector('[name="privacy_consent"]');
+    if (!consent?.checked) { showToast('error', 'Please accept the Privacy Policy to continue.'); return; }
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i data-lucide="loader" width="17" height="17"></i> Sending...';
+    lucide.createIcons({ nodes: [submitBtn] });
+
+    const fd = new FormData(form);
+    const data = {
+      name:     fd.get('name'),
+      email:    fd.get('email'),
+      phone:    fd.get('phone') || 'Not provided',
+      interest: fd.get('interest'),
+      message:  fd.get('message'),
+      _subject: `New Contact from ${fd.get('name')} - ${fd.get('interest')}`,
+      _template: 'table',
+      _captcha: 'false'
+    };
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/tymuzikschool@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        showToast('success', 'Message sent! We\'ll respond within 24 hours.');
+        form.reset();
+      } else throw new Error();
+    } catch {
+      showToast('error', 'Failed to send. Please email tymuzikschool@gmail.com directly.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i data-lucide="send" width="17" height="17"></i> Send Message';
+      lucide.createIcons({ nodes: [submitBtn] });
+    }
+  });
+
+  // ── SMOOTH SCROLL ENHANCEMENT ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
 </body>
 </html>
